@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html>
 <head>
 
@@ -5,7 +6,7 @@
 	<script src="https://unpkg.com/leaflet@1.0.3/dist/leaflet.js"></script>
 	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.3/dist/leaflet.css" />
 	<link rel="stylesheet" href="{{url_for('static', filename='custom.css')}}"> 
-	<link rel="stylesheet" href="{{url_for('static', filename='demo.css')}}">
+
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
 	
 </head>
@@ -126,7 +127,7 @@
 	
 	
 	var heatmap;
-	var choropleth;
+	var choroplethLayer;
 	
 		heatmap = L.heatLayer([
 		[-73.9727,40.7261, 0.2], 
@@ -174,61 +175,62 @@
 	
 	$('#pickupHeatmap').click(function(){
 		$(".rb").prop('checked', false);
-		
+
 		$('#vehicle_type').text('Vehicle Type');
 		$('#place_category').text('Place Category');
 		$('#vehicle_type').css({ "background-color":  "#e7e7e7", "color":"black" });
 		$('#place_category').css({ "background-color":  "#e7e7e7", "color":"black" });
-	
+
 		$('#pickupHeatmap').attr("value","selected");
 		$('#dropoffHeatmap').attr("value","unselected");
 		$('#dropoffHeatmap').css({ "background-color":  "#e7e7e7", "color":"black" });
 		$('#pickupHeatmap').css({ "background-color":  "#008CBA", "color":"white" });
-		
+
+		map.removeLayer(choroplethLayer);
+		map.removeLayer(heatmap);
+
 		$.getJSON("/pickup_heatmap", function(obj) {
-			
-				
+
+
 			var markers = obj.data.map(function(arr) {
 				return arr
 			});
 
 			heatmap = L.heatLayer(markers, {radius: 25})
 			heatmap.addTo(map);
-			
-			
+
+
 		})
-		map.removeLayer(choropleth);
-		map.removeLayer(heatmap);
-	
+
 	});
 	
 	$('#dropoffHeatmap').click(function(){
 		$(".rb").prop('checked', false);
-		
-		
+
+
 		$('#vehicle_type').text('Vehicle Type');
 		$('#place_category').text('Place Category');
 		$('#vehicle_type').css({ "background-color":  "#e7e7e7", "color":"black" });
 		$('#place_category').css({ "background-color":  "#e7e7e7", "color":"black" });
-	
+
 		$('#pickupHeatmap').attr("value","unselected");
 		$('#dropoffHeatmap').attr("value","selected");
 		$('#pickupHeatmap').css({ "background-color":  "#e7e7e7", "color":"black" });
 		$('#dropoffHeatmap').css({ "background-color":  "#008CBA", "color":"white" });
-	
+
+		map.removeLayer(heatmap);
+		map.removeLayer(choroplethLayer);
+
 		$.getJSON("/dropoff_heatmap", function(obj) {
-			
-				
+
+
 			var markers = obj.data.map(function(arr) {
 				return arr
 			});
 			heatmap = L.heatLayer(markers, {radius: 25})
 			heatmap.addTo(map);
 		})
-		map.removeLayer(heatmap);
-		map.removeLayer(choropleth);
-		
-			
+
 	});
 	
 	
@@ -247,20 +249,20 @@
 	var layer = L.layerGroup();
 
 	
-	function choropleth(path) {
+	function loadChoropleth(path) {
 		 $.getJSON( path, function(obj) {
-			
-			choropleth = L.geoJson(obj, {
+
+			choroplethLayer = L.geoJson(obj, {
 				style: style
 			}).addTo(map);
 		})
-	
+
 	};
 	
 
 	$(function() {
 		makeMap();
-		choropleth('pickups_NTA');
+		loadChoropleth('pickups_NTA');
 		});
 
 

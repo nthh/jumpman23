@@ -149,6 +149,7 @@ for x in [[2,5],[6,20],[20,max(pickup_places)]]:
 
 # In[33]:
 
+customers = df.groupby('customer_id').size()
 print('Customers with %s order: %s'%(1,len(customers[customers == 1])))
 for x in [[2,5],[6,20],[20,max(customers)]]:
     print('Customers with %s to %s orders: %s'%(x[0],x[1],len(customers[customers.between(x[0],x[1])])) )  
@@ -174,7 +175,7 @@ sns.barplot(x=vehicles.values,y=vehicles.axes[0])
 # 
 # Merchants for which users take longer to order may have menus that are not optimized for efficient ordering. These merchants can be proactively engaged to prevent the loss of merchants and/or users.
 # 
-# The same analysis can be done for merchants that have a long wait time. Time spent waiting for the food to be ready prevents the Jumpan from making other deliveries.
+# The same analysis can be done for merchants that have a long wait time. Time spent waiting for the food to be ready prevents the Jumpman from making other deliveries.
 
 # In[96]:
 
@@ -190,7 +191,7 @@ df.groupby('pickup_place').pickup_wait_time.describe()['mean'].sort_values(ascen
 
 # ## Data quality
 # 
-# From a general analysis, the data provided appears to have little data quality issues, but there is a high amount of data with missing item information and missing times for when the Jumpan arrived and left the pickup site.
+# From a general analysis, the data provided appears to have little data quality issues, but there is a high amount of data with missing item information and missing times for when the Jumpman arrived and left the pickup site.
 # 
 # In addition, there are 16 rows which have exact duplicates. Root cause analysis should have to be performed to see if this is a legitimate issue or actual orders with the same item multiple times.
 
