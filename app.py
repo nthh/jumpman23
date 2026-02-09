@@ -15,7 +15,7 @@ def jupyter():
 @app.route("/")	
 def index():
 
-	vehicle_types = df.vehicle_type.unique();
+	vehicle_types = df.vehicle_type.unique()
 	place_categories = df.groupby('place_category').size().sort_values(ascending=False).head(15).axes[0].tolist()
 
 	return render_template('index.html', vehicle_types = vehicle_types, place_categories = place_categories)
@@ -62,8 +62,7 @@ def pickups_Boroughs():
 			feature['properties']['pickups'] = 0
 
 	
-	return jsonify(data);
-	
+	return jsonify(data)
 
 
 @app.route("/pickups_NTA/")	
@@ -87,20 +86,7 @@ def pickups_NTA(field = None,name = None):
 			feature['properties']['values'] = int(0)
 
 	
-	return jsonify(data);
-
-#Not used
-def df_to_geojson(df, properties, lat='lat', lon='long', z='elev'):
-    geojson = {'type':'FeatureCollection', 'features':[]}
-    for _, row in df.iterrows():
-        feature = {'type':'Feature',
-                   'properties':{},
-                   'geometry':{'type':'Point','coordinates':[]}}
-        feature['geometry']['coordinates'] = [row[lon],row[lat]]
-        for prop in properties:
-            feature['properties'][prop] = row[prop]
-        geojson['features'].append(feature)
-    return geojson
+	return jsonify(data)
 
 if __name__ == '__main__':
     # Bind to PORT if defined, otherwise default to 5000.

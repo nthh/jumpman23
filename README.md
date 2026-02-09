@@ -27,7 +27,7 @@ After, install all necessary to run:
 
     $ pip install -r requirements.txt
 
-Than, run the application:
+Then, run the application:
 
 	$ python app.py
 
